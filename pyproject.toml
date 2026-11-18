@@ -1,0 +1,44 @@
+[project]
+name = "ai-engineering-from-scratch"
+version = "0.1.0"
+description = "Dependencies for the AI Engineering from Scratch curriculum"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "jupyter==1.1.1",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "torchaudio==2.11.0",
+    "triton-rocm==3.8.0; sys_platform == 'linux'",
+    "transformers==5.23.0",
+    "datasets==5.2.0",
+    "tokenizers==0.23.3",
+    "accelerate==1.16.0",
+    "scikit-learn==1.9.1",
+    "pandas==3.1.1",
+    "pillow==13.0.0",
+    "librosa==1.0.1",
+    "soundfile==0.14.0",
+    "tiktoken==0.14.0",
+    "anthropic==2.10.0",
+    "openai==3.55.1",
+]
+
+[tool.uv]
+# Not an installable package: `uv sync` only installs the dependencies.
+package = false
+
+# AMD GPU (ROCm) on Linux. The default PyPI torch wheel is built for CUDA and
+# pulls nvidia-* packages; this index serves the ROCm builds instead.
+# RDNA4 cards (RX 9000 series) need ROCm 6.4 or newer.
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+torchvision = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+torchaudio = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+triton-rocm = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
